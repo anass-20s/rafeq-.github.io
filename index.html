@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق الروح - المرشد النفسي والفلسفي العربي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Kufi+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4AF37;--gold-light:#F0D060;--gold-dark:#B8960F;--dark:#0A0A0F;--dark2:#12121A;--dark3:#1A1A2E;--card-bg:rgba(26,26,46,0.85);--text:#E8E0D0;--text-muted:#9E9488;--glow:0 0 30px rgba(212,175,55,0.15);--shadow:0 8px 32px rgba(0,0,0,0.4);--teal:#2DD4BF;--rose:#F43F5E;--amber:#F59E0B;--indigo:#818CF8;--emerald:#34D399}
+body{font-family:'Cairo','Noto Kufi Arabic',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow:hidden;background-image:radial-gradient(ellipse at 20% 50%,rgba(212,175,55,0.03) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(212,175,55,0.02) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(212,175,55,0.02) 0%,transparent 50%)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.bg-layer{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bg-circle{position:absolute;border:1px solid rgba(212,175,55,0.03);border-radius:50%;animation:floatCircle 20s infinite ease-in-out}
+.bg-circle:nth-child(1){width:600px;height:600px;top:-10%;left:-10%;animation-delay:0s}
+.bg-circle:nth-child(2){width:400px;height:400px;bottom:-5%;right:-5%;animation-delay:-5s;border-color:rgba(212,175,55,0.02)}
+.bg-circle:nth-child(3){width:300px;height:300px;top:40%;right:10%;animation-delay:-10s;border-color:rgba(212,175,55,0.015)}
+.bg-circle:nth-child(4){width:500px;height:500px;bottom:20%;left:-5%;animation-delay:-15s;border-color:rgba(212,175,55,0.02)}
+@keyframes floatCircle{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(30px,-30px) rotate(90deg)}50%{transform:translate(-20px,20px) rotate(180deg)}75%{transform:translate(20px,30px) rotate(270deg)}}
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.particle{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;opacity:0;animation:particleFloat 8s infinite}
+@keyframes particleFloat{0%{opacity:0;transform:translateY(100vh) scale(0)}20%{opacity:.6}80%{opacity:.6}100%{opacity:0;transform:translateY(-10vh) scale(1)}}
+.leaf{position:fixed;font-size:16px;opacity:0;pointer-events:none;z-index:1;animation:leafFall 12s infinite linear}
+@keyframes leafFall{0%{opacity:0;transform:translateY(-20px) rotate(0deg) translateX(0)}10%{opacity:.5}90%{opacity:.3}100%{opacity:0;transform:translateY(105vh) rotate(720deg) translateX(100px)}}
+.leaf:nth-child(odd){animation-duration:14s;font-size:12px}
+.leaf:nth-child(3n){animation-duration:10s;font-size:20px}
+.shooting-star{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;pointer-events:none;z-index:2;opacity:0;filter:drop-shadow(0 0 6px var(--gold-light))}
+.shooting-star::after{content:'';position:absolute;top:0;right:0;width:80px;height:1px;background:linear-gradient(to left,var(--gold-light),transparent)}
+@keyframes shootStar{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}20%{opacity:1}30%{opacity:0}100%{opacity:0;transform:translate(-300px,300px)}}
+.moon-display{position:fixed;top:20px;left:20px;z-index:3;font-size:28px;opacity:.4;pointer-events:none;animation:moonGlow 4s infinite alternate}
+@keyframes moonGlow{0%{opacity:.3;transform:scale(1)}100%{opacity:.5;transform:scale(1.05)}}
+.splash-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0A0A0F 0%,#0F0F1A 50%,#0A0A0F 100%);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease,transform 1s ease;overflow:hidden}
+.splash-screen.hidden{opacity:0;transform:scale(1.05);pointer-events:none}
+.splash-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(212,175,55,0.07) 0%,transparent 70%);border-radius:50%;animation:glowPulse 5s infinite alternate}
+@keyframes glowPulse{0%{transform:scale(1) translate(0,0);opacity:.6}100%{transform:scale(1.4) translate(40px,-40px);opacity:1}}
+.arab-map{position:absolute;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.12}
+.map-dot{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;animation:dotPulse 3s infinite alternate}
+.map-dot::after{content:'';position:absolute;top:-4px;left:-4px;width:14px;height:14px;border:1px solid rgba(212,175,55,0.3);border-radius:50%;animation:dotRing 3s infinite}
+@keyframes dotPulse{0%{opacity:.3;transform:scale(1)}100%{opacity:1;transform:scale(1.3)}}
+@keyframes dotRing{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+.map-line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.2),transparent);transform-origin:left center}
+.splash-logo{position:relative;z-index:3;text-align:center;animation:splashFadeIn 1.5s ease}
+@keyframes splashFadeIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.splash-icon{width:100px;height:100px;margin:0 auto 20px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 0 80px rgba(212,175,55,0.25);animation:iconFloat 3s infinite ease-in-out;position:relative}
+.splash-icon::before{content:'';position:absolute;top:-5px;left:-5px;right:-5px;bottom:-5px;border:1px solid rgba(212,175,55,0.15);border-radius:50%;animation:iconRing 3s infinite}
+@keyframes iconRing{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.15);opacity:0}}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.splash-title{font-family:'Amiri',serif;font-size:3.5rem;font-weight:700;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;letter-spacing:2px;position:relative}
+.splash-title::after{content:'☪';position:absolute;font-size:1.5rem;top:-15px;left:-30px;opacity:.3;animation:sparkle 2s infinite}
+.splash-subtitle{font-family:'Amiri',serif;font-size:1.2rem;color:var(--text-muted);margin-bottom:35px;font-style:italic}
+.splash-subtitle span{color:var(--gold)}
+.quote-container{position:relative;z-index:3;max-width:650px;padding:0 30px;text-align:center;min-height:110px;margin-bottom:40px}
+.quote-text{font-family:'Amiri',serif;font-size:1.4rem;line-height:2;color:var(--text);transition:opacity .8s ease,transform .8s ease;opacity:0;transform:translateY(10px);position:absolute;top:0;left:0;right:0;padding:0 20px}
+.quote-text.active{opacity:1;transform:translateY(0);position:relative}
+.quote-text .quote-mark{color:var(--gold);font-size:1.8rem;opacity:.5}
+.quote-text .quote-author{display:block;margin-top:10px;font-size:.85rem;color:var(--gold);opacity:.7;font-style:normal;font-family:'Cairo',sans-serif}
+.anas-signature{position:relative;z-index:3;margin-top:10px;text-align:center;animation:signatureAppear 2s ease .8s both}
+@keyframes signatureAppear{0%{opacity:0;transform:scale(.5) rotate(-10deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+.anas-signature .sig-badge{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.3);border-radius:50px;padding:8px 22px 8px 16px;backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(212,175,55,0.15)}
+.anas-signature .sig-badge .sig-icon{font-size:1.6rem;animation:iconFloat 3s infinite ease-in-out}
+.anas-signature .sig-badge .sig-text{font-family:'Amiri',serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px}
+.anas-signature .sig-badge .sig-star{display:inline-block;color:var(--gold);font-size:1rem;-webkit-text-fill-color:var(--gold);animation:sparkle 1.5s infinite}
+.anas-signature .sig-badge .sig-star:nth-child(4){animation-delay:.3s}
+.anas-signature .sig-tagline{font-size:.65rem;color:rgba(212,175,55,0.4);margin-top:6px;letter-spacing:3px;font-weight:300}
+.splash-enter{position:relative;z-index:3;animation:splashFadeIn 1.5s ease .5s both;margin-bottom:10px}
+.btn-enter{padding:16px 50px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;border-radius:50px;color:var(--dark);font-family:'Cairo',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .4s ease;letter-spacing:2px;position:relative;overflow:hidden}
+.btn-enter::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 60%);animation:btnShine 3s infinite;transform:rotate(30deg)}
+@keyframes btnShine{0%{transform:translateX(-100%) rotate(30deg)}100%{transform:translateX(100%) rotate(30deg)}}
+.btn-enter:hover{transform:scale(1.05);box-shadow:0 0 50px rgba(212,175,55,0.4)}
+.splash-watermark{position:fixed;bottom:15px;right:20px;z-index:2;font-family:'Amiri',serif;font-size:.75rem;color:rgba(212,175,55,0.15);letter-spacing:1px;animation:splashFadeIn 2s ease 1.5s both;pointer-events:none}
+.splash-watermark span{font-size:.6rem}
+@keyframes sparkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.app-container{position:relative;z-index:10;display:flex;flex-direction:column;height:100vh;max-width:960px;margin:0 auto;padding:0 12px;opacity:0;transition:opacity 1s ease}
+.app-container.visible{opacity:1}
+.header{text-align:center;padding:15px 15px 8px;background:linear-gradient(180deg,rgba(10,10,15,0.98) 0%,rgba(10,10,15,0) 100%);border-bottom:1px solid rgba(212,175,55,0.1);position:relative}
+.header .logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:2px}
+.header .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 25px rgba(212,175,55,0.25)}
+.header h1{font-family:'Amiri',serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header .subtitle{font-family:'Amiri',serif;font-size:.85rem;color:var(--text-muted);font-style:italic}
+.header .subtitle span{color:var(--gold)}
+.nav-tabs{display:flex;gap:4px;padding:6px 0 0;justify-content:center;flex-wrap:wrap}
+.nav-tab{padding:7px 16px;background:transparent;border:none;color:var(--text-muted);font-family:'Cairo',sans-serif;font-size:.78rem;cursor:pointer;transition:all .3s ease;border-radius:20px;opacity:.6;position:relative}
+.nav-tab:hover{opacity:.9;background:rgba(212,175,55,0.06)}
+.nav-tab.active{color:var(--gold);opacity:1;background:rgba(212,175,55,0.1)}
+.nav-tab.active::after{content:'';position:absolute;bottom:-2px;left:30%;width:40%;height:2px;background:var(--gold);border-radius:1px}
+.tab-content{flex:1;overflow:hidden;position:relative}
+.tab-panel{display:none;height:100%;overflow-y:auto;padding:5px 0;animation:fadeInTab .4s ease}
+.tab-panel.active{display:flex;flex-direction:column}
+@keyframes fadeInTab{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.app-status{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px}
+.app-status .dot{width:6px;height:6px;border-radius:50%;background:#00FF88;box-shadow:0 0 8px rgba(0,255,136,0.4);animation:dotLive 2s infinite}
+@keyframes dotLive{0%,100%{opacity:1}50%{opacity:.4}}
+.app-status .status-text{font-size:.7rem;color:var(--text-muted)}
+.suggestions-container{padding:6px 0 3px}
+.suggestions-title{font-size:.7rem;color:var(--text-muted);margin-bottom:6px;text-align:center;letter-spacing:1px}
+.suggestions{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.suggestions::-webkit-scrollbar{display:none}
+.suggestion-chip{flex-shrink:0;padding:6px 14px;background:var(--card-bg);border:1px solid rgba(212,175,55,0.15);border-radius:50px;color:var(--text);font-size:.75rem;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .3s ease;white-space:nowrap}
+.suggestion-chip:hover{background:rgba(212,175,55,0.15);border-color:var(--gold);box-shadow:var(--glow);transform:translateY(-2px)}
+.chat-area{flex:1;overflow-y:auto;padding:10px 5px;display:flex;flex-direction:column;gap:12px}
+.message{display:flex;gap:10px;max-width:88%;animation:fadeInUp .4s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.message.user{align-self:flex-end;flex-direction:row-reverse}
+.message.bot{align-self:flex-start}
+.message .avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.message.user .avatar{background:linear-gradient(135deg,var(--gold-dark),var(--gold));box-shadow:0 0 12px rgba(212,175,55,0.2)}
+.message.bot .avatar{background:linear-gradient(135deg,#1A1A2E,#2A2A4E);border:1px solid rgba(212,175,55,0.25)}
+.message .bubble{padding:12px 15px;border-radius:14px;font-size:.9rem;line-height:1.8;position:relative}
+.message.user .bubble{background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.08));border:1px solid rgba(212,175,55,0.2);border-bottom-left-radius:5px}
+.message.bot .bubble{background:var(--card-bg);border:1px solid rgba(212,175,55,0.08);border-bottom-right-radius:5px;backdrop-filter:blur(10px)}
+.message .bubble .typing-indicator{display:inline-flex;gap:4px}
+.message .bubble .typing-indicator span{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:typing 1s infinite}
+.message .bubble .typing-indicator span:nth-child(2){animation-delay:.2s}
+.message .bubble .typing-indicator span:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+.message .time{font-size:.55rem;color:var(--text-muted);margin-top:2px;text-align:left}
+.input-area{padding:8px 0 12px;display:flex;gap:8px;align-items:flex-end}
+.input-wrapper{flex:1;display:flex;align-items:flex-end;background:var(--card-bg);border:1px solid rgba(212,175,55,0.12);border-radius:18px;padding:4px;backdrop-filter:blur(10px);transition:all .3s ease}
+.input-wrapper:focus-within{border-color:var(--gold);box-shadow:0 0 15px rgba(212,175,55,0.08)}
+.input-wrapper textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'Cairo',sans-serif;font-size:.85rem;padding:8px 12px;resize:none;max-height:100px;min-height:22px;line-height:1.5}
+.input-wrapper textarea::placeholder{color:var(--text-muted);opacity:.5}
+.btn-send{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;color:var(--dark);font-size:1.1rem;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-send:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(212,175,55,0.3)}
+.btn-send:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.ai-badge{display:inline-flex;align-items:center;gap:4px;font-size:.6rem;padding:2px 8px;border-radius:10px;margin-right:6px;background:rgba(45,212,191,0.1);color:var(--teal)}
+.api-key-btn{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.2);color:var(--gold);border-radius:8px;padding:4px 10px;font-size:.65rem;cursor:pointer;transition:all .3s ease;font-family:'Cairo',sans-serif}
+.api-key-btn:hover{background:rgba(212,175,55,0.2)}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.active{display:flex}
+.modal-box{background:var(--dark3);border:1px solid rgba(212,175,55,0.2);border-radius:20px;padding:25px;max-width:420px;width:90%;text-align:center;animation:fadeInUp .3s ease}
+.modal-box h3{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold);margin-bottom:8px}
+.modal-box p{font-size:.75rem;color:var(--text-muted);margin-bottom:15px;line-height:1.7}
+.modal-box input{width:100%;padding:12px 16px;background:var(--dark2);border:1px solid rgba(212,175,55,0.15);border-radius:12px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.85rem;direction:ltr;text-align:left;margin-bottom:12px;outline:none;transition:all .3s ease}
+.modal-box input:focus{border-color:var(--gold);box-shadow:0 0 10px rgba(212,175,55,0.1)}
+.modal-box .modal-btns{display:flex;gap:8px;justify-content:center}
+.modal-box .modal-btns button{padding:8px 20px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.8rem;cursor:pointer;transition:all .3s ease;border:none}
+.modal-box .btn-save{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--dark);font-weight:700}
+.modal-box .btn-save:hover{transform:scale(1.05)}
+.modal-box .btn-cancel{background:rgba(255,255,255,0.05);color:var(--text-muted)}
+.modal-box .btn-cancel:hover{background:rgba(255,255,255,0.1)}
+.model-status{font-size:.7rem;color:var(--emerald);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:5px}
+.model-status.api-connected{color:var(--emerald)}
+.mood-view{padding:10px;flex:1;overflow-y:auto}
+.mood-view h2{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);text-align:center;margin-bottom:5px}
+.mood-view .sub{font-size:.75rem;color:var(--text-muted);text-align:center;margin-bottom:15px}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto 18px}
+.mood-btn{padding:15px 10px;background:var(--card-bg);border:1px solid rgba(212,175,55,0.12);border-radius:16px;cursor:pointer;transition:all .3s ease;text-align:center}
+.mood-btn:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--glow)}
+.mood-btn.selected{border-color:var(--gold);background:rgba(212,175,55,0.12);box-shadow:0 0 20px rgba(212,175,55,0.15)}
+.mood-btn .mood-emoji{font-size:2rem;display:block;margin-bottom:5px}
+.mood-btn .mood-label{font-size:.7rem;color:var(--text-muted)}
+.mood-btn.selected .mood-label{color:var(--gold)}
+.mood-current{text-align:center;margin-bottom:15px}
+.mood-current .label{font-size:.7rem;color:var(--text-muted)}
+.mood-current .value{font-size:1.8rem;display:block;margin:3px 0}
+.mood-current .text{font-size:.85rem;color:var(--gold)}
+.mood-chart-wrap{background:var(--card-bg);border:1px solid rgba(212,175,55,0.08);border-radius:16px;padding:15px;margin-bottom:12px}
+.mood-chart-wrap h3{font-size:.85rem;color:var(--gold);margin-bottom:10px;text-align:center}
+.mood-chart-wrap canvas{width:100%;height:120px;border-radius:8px;background:rgba(0,0,0,0.2)}
+.mood-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mood-stat-card{background:var(--card-bg);border:1px solid rgba(212,175,55,0.08);border-radius:12px;padding:12px;text-align:center}
+.mood-stat-card .num{font-size:1.4rem;font-weight:700;color:var(--gold);display:block}
+.mood-stat-card .lbl{font-size:.6rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+.stats-view{padding:10px;flex:1;overflow-y:auto}
+.stats-view h2{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);text-align:center;margin-bottom:5px}
+.stats-view .sub{font-size:.75rem;color:var(--text-muted);text-align:center;margin-bottom:15px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stat-card{background:var(--card-bg);border:1px solid rgba(212,175,55,0.08);border-radius:14px;padding:18px 14px;text-align:center;position:relative;overflow:hidden}
+.stat-card .stat-icon{font-size:1.8rem;margin-bottom:6px}
+.stat-card .stat-num{font-size:2rem;font-weight:700;color:var(--gold);display:block}
+.stat-card .stat-lbl{font-size:.65rem;color:var(--text-muted);margin-top:2px}
+.stat-card .stat-bar{height:3px;background:rgba(212,175,55,0.1);border-radius:2px;margin-top:8px;overflow:hidden}
+.stat-card .stat-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:2px;transition:width 1.5s ease}
+.pie-chart-wrap{background:var(--card-bg);border:1px solid rgba(212,175,55,0.08);border-radius:16px;padding:15px;text-align:center;margin-bottom:12px}
+.pie-chart-wrap h3{font-size:.85rem;color:var(--gold);margin-bottom:8px}
+.pie-chart-wrap canvas{width:160px;height:160px;margin:0 auto;display:block}
+.pie-legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.pie-legend span{font-size:.65rem;color:var(--text-muted);display:flex;align-items:center;gap:4px}
+.pie-legend .l-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.wisdom-view{padding:10px;flex:1;overflow-y:auto}
+.wisdom-view h2{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);text-align:center;margin-bottom:5px}
+.wisdom-view .sub{font-size:.75rem;color:var(--text-muted);text-align:center;margin-bottom:12px}
+.wisdom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.wisdom-card{background:var(--card-bg);border:1px solid rgba(212,175,55,0.1);border-radius:16px;padding:18px;cursor:pointer;transition:all .4s ease;position:relative;overflow:hidden}
+.wisdom-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));opacity:0;transition:opacity .4s ease}
+.wisdom-card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,0.25);box-shadow:0 10px 40px rgba(0,0,0,0.3)}
+.wisdom-card:hover::before{opacity:1}
+.wisdom-card .w-icon{font-size:2.2rem;margin-bottom:8px}
+.wisdom-card .w-name{font-family:'Amiri',serif;font-size:1.1rem;font-weight:700;color:var(--gold);margin-bottom:4px}
+.wisdom-card .w-era{font-size:.65rem;color:var(--text-muted);margin-bottom:6px}
+.wisdom-card .w-desc{font-size:.75rem;color:var(--text);line-height:1.6;opacity:.8}
+.wisdom-card .w-quote{font-size:.8rem;color:var(--gold-light);font-family:'Amiri',serif;font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid rgba(212,175,55,0.1)}
+.footer{text-align:center;padding:8px 20px;border-top:1px solid rgba(212,175,55,0.06);background:linear-gradient(0deg,rgba(10,10,15,0.98) 0%,transparent 100%)}
+.footer p{font-size:.7rem;color:var(--text-muted);letter-spacing:1px}
+.footer .dev-name{font-family:'Amiri',serif;color:var(--gold);font-weight:700;font-size:.9rem}
+.footer .dev-name .star{display:inline-block;animation:sparkle 2s infinite}
+.footer .dev-name .star:nth-child(3){animation-delay:.5s}
+@media(max-width:600px){
+.splash-title{font-size:2.2rem}
+.splash-title::after{font-size:1rem;top:-10px;left:-20px}
+.splash-icon{width:80px;height:80px;font-size:38px}
+.quote-text{font-size:1.1rem}
+.header h1{font-size:1.4rem}
+.header .logo-icon{width:36px;height:36px;font-size:17px}
+.message{max-width:95%}
+.message .bubble{font-size:.82rem;padding:10px 12px}
+.btn-enter{padding:14px 35px;font-size:1rem}
+.mood-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+.stats-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+.wisdom-grid{grid-template-columns:1fr}
+.nav-tab{padding:6px 12px;font-size:.72rem}
+}
+@media(max-width:400px){
+.mood-grid{grid-template-columns:repeat(2,1fr)}
+.stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bg-layer">
+<div class="bg-circle"></div><div class="bg-circle"></div><div class="bg-circle"></div><div class="bg-circle"></div>
+</div>
+<div class="particles" id="particles"></div>
+<div id="leavesContainer"></div>
+<div class="shooting-star" id="shootingStar"></div>
+<div class="moon-display" id="moonDisplay">🌙</div>
+<div class="splash-screen" id="splashScreen">
+<div class="splash-glow"></div>
+<div class="arab-map" id="arabMap"></div>
+<div class="splash-logo">
+<div class="splash-icon">⏳</div>
+<h1 class="splash-title">رفيق الروح</h1>
+<p class="splash-subtitle"><span>المرشد</span> النفسي <span>والفلسفي</span> العربي</p>
+</div>
+<div class="quote-container" id="quoteContainer"></div>
+<div class="anas-signature">
+<div class="sig-badge">
+<span class="sig-icon">🧑‍💻</span><span class="sig-star">✦</span><span class="sig-text">Anas</span><span class="sig-star">✦</span>
+</div>
+<div class="sig-tagline">الـمُـطَـوِّر</div>
+</div>
+<div class="splash-enter">
+<button class="btn-enter" id="enterBtn" onclick="enterApp()">✦ ادخل إلى فضاء الحكمة ✦</button>
+</div>
+<div class="splash-footer"><div class="splash-version">رفيق الروح v3.0</div></div>
+</div>
+<div class="splash-watermark">✦ Anas ✦ <span>// developer</span></div>
+<div class="app-container" id="appContainer">
+<header class="header">
+<div class="logo">
+<div class="logo-icon">🕊️</div>
+<h1>رفيق الروح</h1>
+</div>
+<p class="subtitle">المرشد <span>النفسي</span> و <span>الفلسفي</span> العربي</p>
+<div class="nav-tabs" id="navTabs">
+<button class="nav-tab active" data-tab="chat">💬 محادثة</button>
+<button class="nav-tab" data-tab="mood">🎭 مزاجي</button>
+<button class="nav-tab" data-tab="stats">📊 إحصائيات</button>
+<button class="nav-tab" data-tab="wisdom">📜 الحكمة</button>
+</div>
+</header>
+<div class="tab-content">
+<div class="tab-panel active" id="tabChat">
+<div class="app-status">
+<span class="dot"></span><span class="status-text">رفيق الروح حاضر معك 🌙</span>
+</div>
+<div class="suggestions-container">
+<p class="suggestions-title">— اقتراحات للتأمل —</p>
+<div class="suggestions" id="suggestions">
+<button class="suggestion-chip" data-text="أشعر بقلق وتوتر">🌿 القلق</button>
+<button class="suggestion-chip" data-text="أشعر بحزن واكتئاب">💧 الحزن</button>
+<button class="suggestion-chip" data-text="ما معنى الحياة والوجود">📜 معنى الحياة</button>
+<button class="suggestion-chip" data-text="أشعر بالوحدة">🌙 الوحدة</button>
+<button class="suggestion-chip" data-text="كيف أجد السلام الداخلي">🕊️ السلام</button>
+<button class="suggestion-chip" data-text="ما هو الحب الحقيقي">💭 الحب</button>
+<button class="suggestion-chip" data-text="كيف أتغلب على الخوف">⚡ الخوف</button>
+<button class="suggestion-chip" data-text="أحتاج دعمًا نفسيًا">🤝 دعم</button>
+</div>
+</div>
+<div class="chat-area" id="chatArea"></div>
+<div class="input-area">
+<div class="input-wrapper" style="position:relative">
+<textarea id="userInput" rows="1" placeholder="اكتب ما في نفسك..." maxlength="2000"></textarea>
+<button class="btn-send" id="sendBtn" disabled>↵</button>
+</div>
+</div>
+</div>
+<div class="tab-panel" id="tabMood">
+<div class="mood-view">
+<h2>🎭 كيف تشعر الآن؟</h2>
+<p class="sub">اختر ما يناسب حالتك الشعورية</p>
+<div class="mood-grid" id="moodGrid">
+<div class="mood-btn" data-mood="amazing" data-emoji="🤩" data-label="رائع"><span class="mood-emoji">🤩</span><span class="mood-label">رائع</span></div>
+<div class="mood-btn" data-mood="happy" data-emoji="😊" data-label="سعيد"><span class="mood-emoji">😊</span><span class="mood-label">سعيد</span></div>
+<div class="mood-btn" data-mood="neutral" data-emoji="😐" data-label="محايد"><span class="mood-emoji">😐</span><span class="mood-label">محايد</span></div>
+<div class="mood-btn" data-mood="sad" data-emoji="😔" data-label="حزين"><span class="mood-emoji">😔</span><span class="mood-label">حزين</span></div>
+<div class="mood-btn" data-mood="anxious" data-emoji="😰" data-label="قلق"><span class="mood-emoji">😰</span><span class="mood-label">قلق</span></div>
+<div class="mood-btn" data-mood="tired" data-emoji="😩" data-label="متعب"><span class="mood-emoji">😩</span><span class="mood-label">متعب</span></div>
+</div>
+<div class="mood-current"><span class="label">مزاجك الحالي</span><span class="value" id="currentMoodEmoji">—</span><span class="text" id="currentMoodText">لم تسجل مزاجك بعد</span></div>
+<div class="mood-chart-wrap"><h3>📈 تقلب المزاج هذا الأسبوع</h3><canvas id="moodChart"></canvas></div>
+<div class="mood-stats"><div class="mood-stat-card"><span class="num" id="moodDays">0</span><span class="lbl">أيام مسجلة</span></div><div class="mood-stat-card"><span class="num" id="moodBest">—</span><span class="lbl">المزاج الأكثر</span></div><div class="mood-stat-card"><span class="num" id="moodStreak">0</span><span class="lbl">أيام متتالية</span></div></div>
+</div>
+</div>
+<div class="tab-panel" id="tabStats">
+<div class="stats-view">
+<h2>📊 رحلتك مع رفيق الروح</h2>
+<p class="sub">إحصائيات وتقدم في رحلة الشفاء</p>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-icon">💬</div><span class="stat-num" id="statMessages">0</span><span class="stat-lbl">إجمالي الرسائل</span></div>
+<div class="stat-card"><div class="stat-icon">⏱️</div><span class="stat-num" id="statTime">0</span><span class="stat-lbl">دقائق من التأمل</span><div class="stat-bar"><div class="stat-bar-fill" id="statTimeBar" style="width:0%"></div></div></div>
+<div class="stat-card"><div class="stat-icon">🎭</div><span class="stat-num" id="statMoods">0</span><span class="stat-lbl">تسجيلات المزاج</span><div class="stat-bar"><div class="stat-bar-fill" id="statMoodBar" style="width:0%"></div></div></div>
+<div class="stat-card"><div class="stat-icon">🔥</div><span class="stat-num" id="statStreak">0</span><span class="stat-lbl">أيام متتالية</span><div class="stat-bar"><div class="stat-bar-fill" id="statStreakBar" style="width:0%"></div></div></div>
+</div>
+<div class="pie-chart-wrap"><h3>🌺 توزيع المشاعر</h3><canvas id="pieChart"></canvas><div class="pie-legend" id="pieLegend"></div></div>
+</div>
+</div>
+<div class="tab-panel" id="tabWisdom">
+<div class="wisdom-view">
+<h2>📜 كنوز الحكمة العربية</h2>
+<p class="sub">من تراث الفلاسفة والعلماء العرب</p>
+<div class="wisdom-grid" id="wisdomGrid"></div>
+</div>
+</div>
+</div>
+<footer class="footer">
+<p><span class="dev-name"><span class="star">✦</span> Anas <span class="star">✦</span></span></p>
+</footer>
+</div>
+<script>
+const PHILOSOPHICAL_QUOTES = [
+{text:'الحياة ليست مجرد رحلة بيولوجية عابرة، بل هي لوحة فنية نرسمها بأفكارنا وأفعالنا.',author:'رفيق الروح'},
+{text:'القلق ليس عدوك، بل هو رسالة من أعماقك تنبهك إلى شيء يحتاج إلى انتباهك.',author:'حكمة رواقية'},
+{text:'في عمق كل إنسان يوجد كون كامل من الأسئلة. لا تخف من هذه الأسئلة.',author:'رفيق الروح'},
+{text:'اعرف نفسك. أعظم رحلة هي الرحلة إلى الداخل.',author:'سقراط'},
+{text:'السلام الداخلي لا يعني عدم وجود فوضى حولك، بل يعني وجود النظام داخل قلبك.',author:'رفيق الروح'},
+{text:'أنت لست مجرد جسد يسير على الأرض، أنت وعاء للوعي الكوني.',author:'فلسفة شرقية'},
+{text:'لا تقارن رحلتك برحلة الآخرين. لكل إنسان مساره الفريد.',author:'رفيق الروح'},
+{text:'توقف للحظة وأغمض عينيك. أنت لست أفكارك، أنت الوعي الذي يشاهدها.',author:'تأمل زن'},
+{text:'السعادة ليست وجهة تصل إليها، بل طريقة تسير بها.',author:'رفيق الروح'},
+{text:'كل ظلام له نهاية، وكل ألم له درس، وكل رحلة لها وجهة.',author:'حكمة عربية'},
+{text:'العلم نور والجهل ظلام. اطلب العلم من المهد إلى اللحد.',author:'الحديث الشريف'},
+{text:'إنما الأمم الأخلاق ما بقيت فإن هم ذهبت أخلاقهم ذهبوا.',author:'أحمد شوقي'},
+{text:'وما نيل المطالب بالتمني ولكن تؤخذ الدنيا غلابا.',author:'المتنبي'},
+{text:'إذا كنت في نعمة فارعها فإن المعاصي تزيل النعم.',author:'الإمام الشافعي'},
+{text:'لولا أن الإقدام عزم لكان الإحجام حزما.',author:'عنترة بن شداد'},
+];
+const WISDOM_SAGES = [
+{icon:'🧠',name:'ابن سينا',era:'980-1037م | الطب والفلسفة',desc:'"أبو الطب" وأحد أعظم الفلاسفة.',quote:'الجهل ليس عدم المعرفة، بل هو عدم الرغبة في المعرفة.'},
+{icon:'📚',name:'ابن رشد',era:'1126-1198م | الفلسفة والفقه',desc:'فيلسوف قرطبة الذي شرح فلسفة أرسطو.',quote:'من قال إن الدين والمنطق متعارضان، لم يفهم أياً منهما.'},
+{icon:'✍️',name:'الجاحظ',era:'776-868م | الأدب والفلسفة',desc:'أديب وفيلسوف ومتكلم.',quote:'العقل هو ميزان كل شيء، به يعرف الحق من الباطل.'},
+{icon:'🏛️',name:'الفارابي',era:'872-950م | الفلسفة',desc:'"المعلم الثاني" بعد أرسطو.',quote:'المدينة الفاضلة هي التي يتعاون أهلها على السعادة.'},
+{icon:'🌌',name:'الكندي',era:'801-873م | الفلسفة',desc:'"فيلسوف العرب" أول من أدخل الفلسفة.',quote:'لا ينبغي لنا أن نخجل من استلهام الحقيقة أينما وجدت.'},
+{icon:'💊',name:'الرازي',era:'854-925م | الطب',desc:'طبيب وفيلسوف.',quote:'الصبر مفتاح الفرج، واليقين راحة القلب.'},
+{icon:'🕯️',name:'ابن الهيثم',era:'965-1040م | البصريات',desc:'مؤسس المنهج العلمي التجريبي.',quote:'الحقيقة تبحث عنها بالتجربة والبرهان.'},
+{icon:'🎵',name:'إخوان الصفا',era:'القرن 10م',desc:'جماعة فلاسفة عرب.',quote:'الإنسان عالم صغير، والعالم إنسان كبير.'},
+{icon:'⚔️',name:'عنترة بن شداد',era:'القرن 6م | الشعر',desc:'شاعر الفرسان.',quote:'لا يسلم الشرف الرفيع من الأذى.'},
+{icon:'📜',name:'المتنبي',era:'915-965م | الشعر',desc:'أعظم شعراء العربية.',quote:'إذا غامرت في شرف مروم فلا تقنع بما دون النجوم.'},
+{icon:'🌙',name:'جبران خليل جبران',era:'1883-1931م',desc:'صاحب "النبي" الشهير.',quote:'الحب هو المعرفة الوحيدة التي لا تنتهي.'},
+{icon:'☀️',name:'نجيب محفوظ',era:'1911-2006م',desc:'حائز على نوبل.',quote:'الخوف من الموت يزداد كلما كانت الحياة أقل متعة.'},
+];
+class PsychologicalEngine{
+constructor(){this.context={mood:null,previousTopics:[],userNeeds:new Set(),sessionCount:0,crisisDetected:false,lastQuestion:null,followUpExpected:false,conversationStage:'initial'}}
+analyzeSentiment(text){const pw=['سعيد','فرح','أمل','حب','جميل','رائع','ممتاز','شكر','الحمد','بخير'];const nw=['حزين','تعب','خوف','قلق','وحيد','مكتئب','ضيق','ألم','بكاء','يأس','موت','فشل'];const cw=['انتحار','موت','قتل','لا أريد','خلصت','ما عاد','أكره نفسي','لا أحد'];let s=0;text.split(' ').forEach(w=>{if(pw.some(p=>w.includes(p)))s+=1;if(nw.some(n=>w.includes(n)))s-=1;if(cw.some(c=>w.includes(c))){s-=5;this.context.crisisDetected=true}});return s}
+assessPsychologicalState(text){return{isAnxious:/قلق|توتر|خوف|خايف|قلقة|اضطراب|ذعر|هلع/.test(text),isDepressed:/حزين|اكتئاب|مكتئب|تعبان|ضيق|نفسية|تعيس|يأس|بكاء|انهار/.test(text),isLonely:/وحيد|وحدة|عزلة|وحشة|غريب|غربة|لا أحد/.test(text),isSeekingMeaning:/معنى|حياة|وجود|هدف|غاية|رسالة/.test(text),isInLove:/حب|حبيب|حبيبة|عشق|غرام|مشاعر|قلب/.test(text),needsSupport:/دعم|مساعدة|ساعدني|أحتاج|نصيحة/.test(text),isSpiritual:/الله|دين|إيمان|صلاة|روح|عبادة|الخالق|رب/.test(text),isAngry:/غضب|زعل|غاضب|مضايق|انزعاج/.test(text),hasSelfEsteem:/نفسي|قيمتي|أستحق|فاشل|ضعيف|قوي/.test(text)}}
+generateResponse(input){const t=input.trim();const s=this.assessPsychologicalState(t);const st=this.analyzeSentiment(t);if(this.context.crisisDetected){this.context.crisisDetected=false;return this.getCrisisResponse()}if(this.context.followUpExpected&&this.context.lastQuestion)return this.handleFollowUp(t,st);if(/أشعر|حاسس|حاسة|مشاعري|حالتي/.test(t)&&t.length<30)return this.handleMoodCheck(t,st,s);const r=[];if(s.isAnxious)r.push(this.getAnxietyResponse(t));if(s.isDepressed)r.push(this.getDepressionResponse(t));if(s.isLonely)r.push(this.getLonelinessResponse(t));if(s.isSeekingMeaning)r.push(this.getMeaningResponse(t));if(s.isInLove)r.push(this.getLoveResponse(t));if(s.needsSupport)r.push(this.getSupportResponse(t));if(s.isSpiritual)r.push(this.getSpiritualResponse(t));if(s.isAngry)r.push(this.getAngerResponse(t));if(s.hasSelfEsteem)r.push(this.getSelfEsteemResponse(t));let resp;if(r.length>0)resp=r.join('\n\n');else if(/^(كيف|شلون|كيفك|كيف حال)/.test(t))resp=this.getHowAreYouResponse();else if(t.includes('؟')||t.includes('?'))resp=this.getPhilosophicalAnswer(t);else resp=this.getGeneralResponse(t,st);if(this.shouldAskFollowUp(s)){const fq=this.generateFollowUpQuestion();this.context.followUpExpected=true;this.context.lastQuestion=fq;resp+='\n\n'+fq}else{this.context.followUpExpected=false;this.context.lastQuestion=null}this.context.previousTopics.push(s);if(this.context.previousTopics.length>10)this.context.previousTopics.shift();return resp}
+getCrisisResponse(){return'⚠️ **أنت لست وحدك، وهناك من يهتم بك.**\n\nأسمع ألمك. في هذه اللحظة، أهم شيء هو أن تبقى آمناً.\n\n📞 **خطوط المساعدة النفسية في الوطن العربي:**\n• السعودية: 920033393\n• مصر: 08008880700\n• الإمارات: 8004673\n• الخط العربي: +966114667777\n\n💛 هذه المشاعر مؤقتة، والمساعدة متاحة.'}
+getAnxietyResponse(t){const r=['📿 **تقنية التنفس 4-7-8:**\n1️⃣ استنشق **4 ثوان**\n2️⃣ احبس **7 ثوان**\n3️⃣ أخرج ببطء **8 ثوان**\nكرر 4 مرات.\n\n🌿 القلق ليس من الأحداث، بل من أفكارنا عنها. اسأل نفسك: "هل ما أقلق منه يقع تحت سيطرتي؟"','🧠 **أعد صياغة أفكارك:**\nالقلق توقع لخطر مستقبلي. اكتب:\n• "ما أسوأ ما يمكن؟"\n• "ما احتمال حدوثه؟"\n• "حتى لو حدث، كيف سأتأقلم؟"\n\nسؤال: من أنت دون هذه الأفكار القلقة؟','🌙 **تأمل موجه:**\nتخيل أفكارك كالسحاب. أنت لست السحاب، أنت السماء.\n\nكرر: "أنا هنا، أنا بأمان، هذا الشعور سيمر."','🍃 **حقيقة:** 85% مما نقلق عليه لا يحدث. ومن يحدث، نستطيع التعامل مع 80% منه.\n\n💭 "هل سيهمني هذا بعد سنة؟"','🫂 **تقنية التأريض 5-4-3-2-1:**\n• 5 أشياء تراها\n• 4 تلمسها\n• 3 تسمعها\n• 2 تشمها\n• 1 تتذوقه\n\nالقلق يعيش في المستقبل، أنت تعيش في الآن.','💛 **رسالة:** القلق دليل وعيك. لا تحاربه، افهم رسالته. أنت أقوى مما تتصور.\n\n"بين المثير والاستجابة مساحة. في تلك المساحة حريتك."'];return r[Math.floor(Math.random()*r.length)]}
+getDepressionResponse(t){const r=['💧 **أعلم أن الطريق مظلم...** الاكتئاب ليس ضعفاً، بل مرض. أنت لست وحدك.\n\n🌸 **خطوات صغيرة:**\n• اشرب ماء\n• افتح النافذة 5 دقائق\n• اكتب شيئاً ممتناً له\n• تواصل مع شخص تثق به\nالشفاء خطوة خطوة.','🕊️ **فيكتور فرانكل:** "من يملك سبباً ليعيش، يتحمل أي كيف."\n\nالسؤال ليس "لماذا أنا؟" بل "ماذا يريد هذا الألم أن يعلمني؟"\n\nابحث عن معنى صغير اليوم.','🌱 **رسالة أمل:** في وسط الصعاب تنبت الأزهار. هذه الأيام ستمر، وستقول يوماً: "هذا ما صنعني أقوى".\n\nلا تطلب من نفسك أن تكون بخير طوال الوقت.','🌟 **تذكر أنك لست اكتئابك.** فرق بين "أنا مكتئب" و"أنا أمر بالاكتئاب". الأول حالة والثاني مؤقت.\n\nكل صباح صفحة جديدة.','🤗 **أنت مهم.** وجودك يحدث فرقاً. هناك من يهتم.\n\n"الشفاء ليس خطياً. بعض الأيام أفضل من غيرها. كن صبوراً."','☀️ **نصائح عملية:**\n• ضوء الشمس 15 دقيقة يومياً\n• تحرك ولو قليلاً\n• نوم منتظم\n• طعام متوازن\n• اطلب المساعدة المهنية، فهي قوة.'];return r[Math.floor(Math.random()*r.length)]}
+getLonelinessResponse(t){const r=['🌙 **الوحدة ليست فراغاً...** بل فضاء تلتقي فيه مع ذاتك. في العزلة الإيجابية، نكتشف من نحن حقاً.\n\n💛 كثيرون يشعرون مثلك. التواصل يبدأ بخطوة صغيرة.','📝 **اقتراحات:**\n• اكتب رسالة لنفسك\n• اقرأ كتاباً\n• انضم لمجتمع يشاركك اهتماماتك\n• تعلم شيئاً جديداً\nالوحدة ليست غياب الناس، بل حضور الذات.','🌿 **الجرح هو المكان الذي يدخل منه النور** - جلال الدين الرومي\n\nالوحدة نافذة يدخل منها النور إلى أعماقك.','🕊️ **لست وحدك.** الكون يسكن في داخلك. حان وقت اللقاء بذاتك.\n\nتعلم أن تكون صديقاً لنفسك، فهذه أعظم صحبة.','💫 **الجودة أهم من الكمية.** صديق واحد صادق خير من ألف معرفة.\n\nاستخدم هذا الوقت لتعرف من أنت حقاً.','🌟 **خطوات عملية:**\n• تطوع لخدمة الآخرين\n• مارس هواية جماعية\n• تحدث مع شخص غريب كل يوم\n• اكتب مشاعرك\nالوحدة شعور، وكل شعور يزول.'];return r[Math.floor(Math.random()*r.length)]}
+getMeaningResponse(t){const r=['📜 **معنى الوجود:**\nالبحث عن المعنى هو نفسه ما يمنح الحياة معنى!\n\n🔍 **ثلاث طرق (فيكتور فرانكل):**\n١. الإبداع - تقدم شيئاً للعالم\n٢. التجربة - حب، جمال، علاقات\n٣. موقفك من الألم\n\n💭 أي فصل تعيشه الآن؟','🌌 **أنت جزء من شيء أكبر.** قال ابن عربي: "الكون آيات الله، والإنسان أعظم آية".\n\nأنت لست صدفة، أنت رسالة.','💡 **المعنى تصنعه، لا تكتشفه.** كل يوم تمنحه معنى بأفعالك. السؤال: "ما المعنى الذي سأخلقه اليوم؟"\n\nماذا تريد أن تقول عن حياتك وأنت في الثمانين؟','🌅 **المعنى في التفاصيل الصغيرة.** في ابتسامة، في غروب، في كلمة طيبة.\n\nالحياة ليست في اللحظات الكبيرة فقط، بل في آلاف اللحظات الصغيرة.','🦋 **الحياة كالفراشة:** كلما أمسكت بها بقوة تحطمت. راقبها بتأمل، يظهر جمالها.\n\nعش اللحظة، كن حاضراً، سيكشف الوجود عن أسراره.','📖 **البحث عن المعنى هو ما يميز الإنسان.** هذه القدرة على التساؤل هي هديتك.\n\n"ليس المهم ما يحدث لك، بل كيف تتفاعل معه."'];return r[Math.floor(Math.random()*r.length)]}
+getLoveResponse(t){const r=['💗 **الحب قرار يومي.** أن ترى في الآخر عالماً وتختار أن تسكنه بسلام.\n\n🌸 **قبل أن تحب الآخرين، تعلم حب ذاتك.**','💭 **الحب ليس أن تجد المثالي، بل أن ترى شخصاً غير مثالي بطريقة مثالية.**\n\nالحب يبدأ عندما نحب العيوب أيضاً.','🌹 **الحب الحقيقي:**\n• يحرر ولا يقيد\n• ينمو ولا يذبل\n• يعطي دون شروط\n\nهل هذا الحب يجعلك أفضل أم أصغر؟','🕊️ **جبران:** "إذا أحببت فلا تقل سأحب الله في قلبي، بل سأحب الله في قلوب الناس."\n\nالحب تحرر، ليس امتلاكاً.','💎 **الحب في ثلاث:**\n١. أن ترى الشخص على حقيقته\n٢. أن تقبله كما هو\n٣. أن تشجعه ليكون أفضل','🌟 **قبل الحب، تعلم:**\n• سامح نفسك\n• احتفل بإنجازاتك\n• تحدث بلطف مع نفسك\n• اهتم باحتياجاتك\nلا تعطي ما لا تملك.'];return r[Math.floor(Math.random()*r.length)]}
+getSupportResponse(t){const r=['🤝 **أنا معك، اسمعك، أشعر بك.**\nلا أحكام، فقط استماع وفهم.\n\n💛 ما تشعر به حقيقي. طلب المساعدة قوة.\n\nأخبرني، ما أكثر شيء يثقل قلبك؟','🫂 **أنا هنا من أجلك.** أحياناً كل ما نحتاجه هو من يصغي.\n\nالقمر يمر بالمحاق قبل أن يكتمل. أنت في محاقك، والقادم أجمل.','🌿 **لحظة تنفس...** خذ نفساً عميقاً... وأخرجه ببطء...\n\nأنا معك. كل شعور يمر بك هو إنسانيتك.','💪 **طلب المساعدة ليس ضعفاً، بل قوة.** الأقوياء يعرفون متى يحتاجون يداً.\n\nفخور بك لأنك هنا.','🌟 **قد لا تشعر، لكنك تملك قوة هائلة.** هذه العاصفة ستمر وستخرج أقوى.\n\n"لا يمكنك عبور البحر بمجرد التحديق. ابدأ بركوب الموج."','🕯️ **حتى في أحلك الليالي، هناك نجوم.** دعوني أمسك يدك ونبحث عن النور معاً.\n\nأنا معك في كل خطوة.'];return r[Math.floor(Math.random()*r.length)]}
+getSpiritualResponse(t){const r=['🕌 **تأمل روحي:**\nالإيمان علاقة حية مع الخالق. الله أقرب من حبل الوريد.\n\n🍃 الروح نفخة إلهية. عندما تتأمل، تختبر بعداً روحياً.','🌙 **في كل نبضة ذكرى للخالق.** السجود ليس انحناءة جسد، بل خضوع روح.\n\nتوكل على الله، فهو خير وكيل.','☀️ **الإيمان نور:**\n• يمنح السلام في العاصفة\n• يذكرك بخطة أكبر\n• يربطك بالأبدي\n\nالدنيا ساعة، اجعلها طاعة.','🌿 **التأمل في خلق الله عبادة.** تأمل في السماء، النجوم، البحر. كلها آيات.\n\n"سنريهم آياتنا في الآفاق وفي أنفسهم."','🕊️ **الروح تحتاج غذاء:**\n• الصلاة غذاء الروح\n• الذكر طمأنينة\n• الصبر مفتاح\n• الشكر يزيد','💎 **الروحانية ليست كثرة عبادة، بل نقاء قلب وصدق نية وحسن خلق.**\n\nاهتم بروحك كما تهتم بجسدك.'];return r[Math.floor(Math.random()*r.length)]}
+getAngerResponse(t){const r=['⚡ **تقنية STOP:**\nS - توقف وتنفس\nT - خذ لحظة\nO - لاحظ مشاعرك\nP - استمر بهدوء\n\nبين المثير والاستجابة مساحة. فيها حريتك.','🌊 **الغضب كموجة:** تأتي بقوة، ثم تهدأ. راقبها، لا تلتصق بها.\n\nتنفس 10 مرات قبل الرد.','🕊️ **لقمان:** "لا تغضب، فالغضب يفسد الدين ويذهب العقل."\n\nالغضب يسرق عقلك. أفضل انتصار هو ضبط النفس.','💪 **القوة في ضبط النفس.** الرسول ﷺ: "ليس الشديد بالصرعة، بل من يملك نفسه عند الغضب."','🧠 **الغضب أعمى:**\n• خذ 10 دقائق استراحة\n• اكتب ما أغضبك ثم مزقه\n• تحرك، المشي يحرق الغضب\n• تحدث بهدوء','🌿 **لا تزعجك الأشياء بذاتها، بل آراؤك عنها.** - إبكتيتوس\n\nهل سيهمني هذا بعد سنة؟'];return r[Math.floor(Math.random()*r.length)]}
+getSelfEsteemResponse(t){const r=['💎 **قيمتك لا تقاس بإنجازاتك.** أنت فريد بكينونتك.\n\n🌟 **ثلاث حقائق:**\n١. أنت لست أخطاءك\n٢. أنت لست ماضيك\n٣. أنت لست آراء الآخرين','🌺 **أنت كفاية.** لست بحاجة لأن تكون مثالياً لتستحق الحب.\n\nاكتب ثلاث صفات جميلة فيك الآن.','🦋 **لا تقارن.** لكل إنسان رحلته الفريدة. المقارنة سرقة للفرح.\n\nأنت في موعدك تماماً. طريقك مختلف، وهذا جميل.','🌟 **جبران:** "منحك الله هبة الحياة، فامنح الحياة هبة جديرة."\n\nالعالم يحتاج ما لديك.','💪 **كن لطيفاً مع نفسك.** تحدث معها كما تتحدث مع صديقك المفضل.\n\nاحتفل بإنجازاتك، ولو صغرت.','🌄 **كل صباح بداية جديدة.** الماضي انتهى. اليوم صفحة بيضاء.\n\n"مهما كان الأمس صعباً، يمكنك اليوم أن تجعل الغد أفضل."'];return r[Math.floor(Math.random()*r.length)]}
+getHowAreYouResponse(){const r=['أنا هنا لأجلك 🌙\n\n"كيف حال روحك؟" ما في أعماقك الآن؟\n\nفي فلسفة سقراط، الحوار يبدأ بالصدق. حدثني.','أنا ممتن لأنك تسأل 🌟\n\nلكن المهم هو حالك. كيف تشعر اليوم؟ شاركني، فالحوار يخفف الحمل.','🍃 الحمد لله، أنا معك.\n\nنحن في حوار فلسفي عبر الزمان والمكان. هذا معجزة. حدثني عن عالمك.','🕊️ أنا بخير.\n\nلكن "كيف حالك" باب للحوار العميق. لا تجب فقط. أخبرني عن شعور حقيقي.','🌙 في هذا الفضاء، أنا لأجلك. أخبرني عن أحلامك ومخاوفك. هنا كل شيء مسموح.'];return r[Math.floor(Math.random()*r.length)]}
+getPhilosophicalAnswer(t){const r=['سؤالك يلامس جوهر الإنسانية. في الفلسفة، لا إجابات سهلة، ولكن طرق جميلة للتفكير.\n\nأتذكر ريلكه: "عش أسئلتك، وربما تصل للإجابات".\n\n💭 لماذا هذا السؤال مهم لك الآن؟','كم هو جميل أن تتأمل. معظم الناس على الطيار الآلي، لكنك واعٍ. هذا فعل فلسفي نبيل.\n\nما الإجابة التي تتمنى أن تجدها؟','💭 **كانط:** "لا نرى الأشياء كما هي، بل كما نحن."\n\nكل سؤال مرآة لروحك. ماذا يقول سؤالك عنك؟','🌿 ليست الإجابات المهمة، بل الأسئلة. السؤال الجيد يفتح أبواباً.\n\nأسئلتك مفاتيحك. كل سؤال يفتح باب وعي.','📖 "تفكروا في خلق الله" - هذا تأمل يرفع الإنسان.\n\nأنت تمارس أرقى العبادة.','🌟 الحياة كالألغاز: بعضها يحل بالمنطق، وبعضها بالصبر، وبعضها بالتجربة، وبعضها بالحب.\n\nأفضل إجابة أحياناً أن نعيش السؤال.'];return r[Math.floor(Math.random()*r.length)]}
+getGeneralResponse(t,st){const pos=['أشعر بطاقتك الإيجابية! الامتنان مفتاح السعادة 🌟\n\nما الذي جعل يومك أفضل؟','🌸 يسعدني! طاقتك معدية. أنت كالشمس.\n\nالسعادة ليست وجهة، بل طريقة.','🌺 أنت تشع نوراً!\n\n"السعادة الحقيقية أن نكون سعداء بما لدينا."','🎉 أفرح لهذا! اللحظات الجميلة تستحق الوعي.'];const neg=['أشعر أنك تمر بصعوبة. أنا هنا. خذ نفساً...\n\nلا تكن قوياً طوال الوقت. الضعف مصدر قوة.','💧 أسمعك. ما تمر به صعب. لا تستهين بمشاعرك.\n\n"الألم ليس دائم. هذه العاصفة ستمر."','🕊️ تذكر أنك لست مشاعرك السلبية. أنت الوعي الذي يلاحظها.\n\nالغيوم تمر، والشمس تعود.','🤗 أرسل لك عناقاً. قد لا يحل المشكلة، لكنه يذكرك باهتمامي.\n\nخطوة بخطوة.'];const neu=['شكراً لمشاركتي. كل حوار معك رحلة.\n\nتذكر: أنت كاتب قصتك، وكل يوم صفحة جديدة.\n\nهل هناك موضوع تريد التأمل فيه؟','🍃 كل ما تقوله مهم. أشعر بعمق في كلامك.\n\nهل تريد الغوص أكثر في هذا الموضوع؟','🌙 الحديث معك ممتع. أسلوبك يعكس شخصية مفكرة.\n\nما ألهمك لطرح هذا الموضوع؟','📝 "العقول العظيمة تناقش الأفكار."\n\nما الشيء الذي تريد التحدث عنه أكثر من أي شيء؟','🌟 استمر. كل كلمة تبني جسر فهم.\n\nما الذي تشعر أنك تريد التحدث عنه أكثر؟'];if(st<-3)return neg[Math.floor(Math.random()*neg.length)];else if(st>2)return pos[Math.floor(Math.random()*pos.length)];else return neu[Math.floor(Math.random()*neu.length)];}
+handleMoodCheck(t,st){if(st<0){const r=['أشعر بك... تمر بمشاعر صعبة. هذا طبيعي. هل تصف لي أكثر؟ أين تشعر بها في جسدك؟','أتفهم. مشاعرك مقبولة. التحدث عنها يخفف. ما الذي تشعر به بالضبط؟','🌧️ المشاعر الصعبة كالمطر: تغسل لا تغرق. اسمح لنفسك.\n\nهل هناك شيء معين تريد التحدث عنه؟'];return r[Math.floor(Math.random()*r.length)]}else{const r=['أشعر أنك بحالة جيدة! اعتني بهذه الطاقة 🌟\n\nهل هناك شيء شاركه؟','🍃 يسعدني! عندما نكون بخير، نرى الجمال.\n\nما أجمل شيء حدث اليوم؟','🌸 طاقتك تملأ المكان! استمتع باللحظة.\n\n"السعادة تأتي من أفعالك."'];return r[Math.floor(Math.random()*r.length)]}}
+handleFollowUp(t){this.context.followUpExpected=false;this.context.lastQuestion=null;if(t.length<3){const r=['أشجعك على مشاركة المزيد. أحياناً القليل يحمل الكثير. ما الذي جعلك تختار هذه الكلمات؟','🧘 لا تتردد. أقل الكلمات تعبر عن أعمق المشاعر. أنا هنا.'];return r[Math.floor(Math.random()*r.length)]}const r=['أشكرك. كلما تحدثت، كلما فهمتك. هذا فضاء آمن.','🍃 كلامك يصل لقلبي. أشعر بصدقك.','💛 أقدر ثقتك. هل هناك ما تريد إضافته؟','🌟 أراك بوضوح أكثر. هذه الرحلة معاً جميلة.','📝 كل جملة ترسم صورة عن عالمك. هل هناك جانب آخر تريد استكشافه؟'];return r[Math.floor(Math.random()*r.length)]}
+shouldAskFollowUp(s){return(s.isAnxious||s.isDepressed||s.isSeekingMeaning||s.needsSupport||s.hasSelfEsteem)&&Math.random()<.6}
+generateFollowUpQuestion(){const q=['💭 متى شعرت بهذه المشاعر لأول مرة؟','🌿 هل حدث شيء مؤخراً أثارها؟','📝 ماذا تقول لنفسك عندما تشعر بهذا؟','💪 ما الذي يساعدك عادة؟','🎯 إذا غيرت شيئاً واحداً في حياتك، ماذا؟','🕊️ من تشعر بالأمان معه؟','🌟 ما أجمل شيء هذا الأسبوع؟','🌙 ماذا تتمنى أن يفهمه الناس عنك الآن؟','🍃 ما أكثر ما يخيفك في هذه المشاعر؟','💛 ماذا تحتاج الآن أكثر من أي شيء؟','🎵 إذا كانت مشاعرك أغنية، بماذا تغني؟','📖 لو كتبت لنفسك المستقبلية، ماذا تقول؟'];return q[Math.floor(Math.random()*q.length)]}
+getWelcome(){const w=['🍃 **أهلاً بك في فضاء رفيق الروح.**\n\nأنا هنا لأصغي دون حكم. هذه مساحة آمنة.\n\n💛 كل إجابة في أعماقك، أنا هنا لأساعدك على اكتشافها.\n\nكيف حال روحك اليوم؟','🌙 **أهلاً بك.\n\nهنا أنت في أمان. فلسفتنا:\n📿 الوعي - أن نكون حاضرين\n💎 المعنى - أن نبحث عن العمق\n🕊️ السلام - أن نجد السكينة\n\nمن أين نبدأ؟','🌟 **أهلاً يا صديقي.\n\nهنا ملاذ آمن. لا أحكام، فقط استماع وفهم.\n\nأنا رفيق روحك. حدثني، ما في خاطرك؟','🕊️ **السلام عليكم.\n\n"رفيق الروح" فضاء للحوار العميق. هنا نطرح الأسئلة الكبيرة.\n\nتذكر: أنت لست وحدك أبداً.\n\nكيف أساعدك اليوم؟'];return w[Math.floor(Math.random()*w.length)]}
+}
+const engine=new PsychologicalEngine();
+const MOOD_VALUES={amazing:5,happy:4,neutral:3,sad:2,anxious:1.5,tired:1};
+const MOOD_EMOJIS={amazing:'🤩',happy:'😊',neutral:'😐',sad:'😔',anxious:'😰',tired:'😩'};
+const MOOD_LABELS={amazing:'رائع',happy:'سعيد',neutral:'محايد',sad:'حزين',anxious:'قلق',tired:'متعب'};
+let moodData=JSON.parse(localStorage.getItem('rafeeq_moods')||'[]');
+let chatLog=JSON.parse(localStorage.getItem('rafeeq_chat')||'[]');
+let sessionStart=localStorage.getItem('rafeeq_session')?parseInt(localStorage.getItem('rafeeq_session')):Date.now();
+if(!localStorage.getItem('rafeeq_session'))localStorage.setItem('rafeeq_session',sessionStart.toString());
+function saveMood(moodKey){const entry={date:new Date().toISOString().split('T')[0],mood:moodKey,value:MOOD_VALUES[moodKey],emoji:MOOD_EMOJIS[moodKey],label:MOOD_LABELS[moodKey]};const existingIdx=moodData.findIndex(m=>m.date===entry.date);if(existingIdx>=0)moodData[existingIdx]=entry;else moodData.push(entry);localStorage.setItem('rafeeq_moods',JSON.stringify(moodData));updateMoodUI();updateStatsUI();drawMoodChart();drawPieChart()}
+function getTodayMood(){return moodData.find(m=>m.date===new Date().toISOString().split('T')[0])}
+function getMoodStats(){const uniqueDays=new Set(moodData.map(m=>m.date)).size;const moodCounts={};moodData.forEach(m=>{moodCounts[m.mood]=(moodCounts[m.mood]||0)+1});let bestMood='—',bestCount=0;Object.entries(moodCounts).forEach(([k,v])=>{if(v>bestCount){bestCount=v;bestMood=MOOD_LABELS[k]||k}});const sorted=moodData.sort((a,b)=>new Date(b.date)-new Date(a.date));let streak=0;const today=new Date();today.setHours(0,0,0,0);for(let i=0;i<sorted.length;i++){const d=new Date(sorted[i].date);d.setHours(0,0,0,0);const diff=(today-d)/(1000*60*60*24);if(diff===streak)streak++;else if(diff>streak)break}return{uniqueDays,bestMood,bestCount,streak,total:moodData.length}}
+class RafeeqAI{constructor(){this.isProcessing=false;this.chatArea=document.getElementById('chatArea');this.userInput=document.getElementById('userInput');this.sendBtn=document.getElementById('sendBtn');this.appContainer=document.getElementById('appContainer');this.init()}init(){this.bindEvents();setTimeout(()=>this.showWelcome(),1000)}bindEvents(){this.sendBtn.addEventListener('click',()=>this.handleSend());this.userInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();this.handleSend()}});this.userInput.addEventListener('input',()=>{this.autoResize();this.sendBtn.disabled=!this.userInput.value.trim()});document.querySelectorAll('.suggestion-chip').forEach(chip=>{chip.addEventListener('click',()=>{this.userInput.value=chip.dataset.text;this.autoResize();this.sendBtn.disabled=false;this.handleSend()})});document.querySelectorAll('.nav-tab').forEach(tab=>{tab.addEventListener('click',()=>switchTab(tab.dataset.tab))});document.querySelectorAll('.mood-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');saveMood(btn.dataset.mood)})})}autoResize(){this.userInput.style.height='auto';this.userInput.style.height=Math.min(this.userInput.scrollHeight,100)+'px'}showWelcome(){const w=engine.getWelcome();this.addBotMessage(w)}handleSend(){const t=this.userInput.value.trim();if(!t||this.isProcessing)return;this.isProcessing=true;this.sendBtn.disabled=true;this.addUserMessage(t);this.userInput.value='';this.autoResize();const tm=this.addTypingIndicator();const d=1200+Math.random()*1800;setTimeout(()=>{this.removeTypingIndicator(tm);this.addBotMessage(engine.generateResponse(t));this.isProcessing=false;this.sendBtn.disabled=false},d)}addUserMessage(t){const d=document.createElement('div');d.className='message user';d.innerHTML='<div class="avatar">◈</div><div><div class="bubble">'+this.escapeHtml(t)+'</div><div class="time">'+this.getTime()+'</div></div>';this.chatArea.appendChild(d);this.scrollToBottom()}addBotMessage(t){const d=document.createElement('div');d.className='message bot';d.innerHTML='<div class="avatar">🕊️</div><div><div class="bubble">'+this.formatResponse(t)+'</div><div class="time">'+this.getTime()+'</div></div>';this.chatArea.appendChild(d);this.scrollToBottom()}addTypingIndicator(){const d=document.createElement('div');d.className='message bot';d.id='typingIndicator';d.innerHTML='<div class="avatar">🕊️</div><div><div class="bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div></div>';this.chatArea.appendChild(d);this.scrollToBottom();return d}removeTypingIndicator(e){if(e&&e.parentNode)e.parentNode.removeChild(e)}formatResponse(t){let f=this.escapeHtml(t);f=f.replace(/\n/g,'<br>');f=f.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');return f}escapeHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}getTime(){const n=new Date();return n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0')}scrollToBottom(){this.chatArea.scrollTop=this.chatArea.scrollHeight}}
+function switchTab(tabId){document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tabId));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab'+tabId.charAt(0).toUpperCase()+tabId.slice(1)));if(tabId==='mood'){updateMoodUI();drawMoodChart()}if(tabId==='stats'){updateStatsUI();drawPieChart()}if(tabId==='wisdom')initWisdomLibrary()}
+function updateMoodUI(){const today=getTodayMood();const emojiEl=document.getElementById('currentMoodEmoji');const textEl=document.getElementById('currentMoodText');if(today){emojiEl.textContent=today.emoji;textEl.textContent='مزاجك اليوم: '+today.label;document.querySelectorAll('.mood-btn').forEach(b=>{b.classList.toggle('selected',b.dataset.mood===today.mood)})}else{emojiEl.textContent='—';textEl.textContent='لم تسجل مزاجك بعد'}const stats=getMoodStats();document.getElementById('moodDays').textContent=stats.uniqueDays;document.getElementById('moodBest').textContent=stats.bestMood;document.getElementById('moodStreak').textContent=stats.streak}
+function drawMoodChart(){const c=document.getElementById('moodChart');if(!c)return;const ctx=c.getContext('2d');const parent=c.parentElement;c.style.width='100%';c.style.height='100%';c.width=parent.offsetWidth||600;c.height=parent.offsetHeight||120;c.width*=2;c.height*=2;ctx.scale(2,2);ctx.clearRect(0,0,c.width/2,c.height/2);const w=c.width/2,h=c.height/2;const last7=[];const today=new Date();for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const ds=d.toISOString().split('T')[0];const entry=moodData.find(m=>m.date===ds);last7.push(entry?entry.value:null)}const values=last7.map(v=>v||0);const maxVal=5;const minVal=1;const padX=30,padY=10,graphW=w-padX*2,graphH=h-padY*2;ctx.strokeStyle='rgba(212,175,55,0.06)';ctx.lineWidth=.5;for(let i=0;i<=4;i++){const y=padY+graphH-(graphH/4)*i;ctx.beginPath();ctx.moveTo(padX,y);ctx.lineTo(w-padX,y);ctx.stroke()}ctx.beginPath();ctx.strokeStyle='var(--gold)';ctx.lineWidth=2;const graphX=graphW;values.forEach((v,i)=>{const x=padX+(graphX/(values.length-1))*i;const y=padY+graphH-(graphH/(maxVal-minVal))*(v-minVal);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();const gradient=ctx.createLinearGradient(0,padY,0,h-padY);gradient.addColorStop(0,'rgba(212,175,55,0.2)');gradient.addColorStop(1,'rgba(212,175,55,0.01)');ctx.lineTo(padX+graphW,padY+graphH);ctx.lineTo(padX,padY+graphH);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();values.forEach((v,i)=>{if(v===0)return;const x=padX+(graphX/(values.length-1))*i;const y=padY+graphH-(graphH/(maxVal-minVal))*(v-minVal);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='var(--gold)';ctx.fill();ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.strokeStyle='rgba(212,175,55,0.3)';ctx.lineWidth=1;ctx.stroke()})}
+function updateStatsUI(){const msgCount=chatLog.length||0;const minsToday=Math.floor(((Date.now()-sessionStart)/60000)%60);const moodStats=getMoodStats();document.getElementById('statMessages').textContent=msgCount;document.getElementById('statTime').textContent=minsToday;document.getElementById('statMoods').textContent=moodStats.uniqueDays;document.getElementById('statStreak').textContent=moodStats.streak;const tBar=Math.min(minsToday/60*100,100);document.getElementById('statTimeBar').style.width=tBar+'%';const mBar=Math.min(moodStats.uniqueDays/30*100,100);document.getElementById('statMoodBar').style.width=mBar+'%';const sBar=Math.min(moodStats.streak/30*100,100);document.getElementById('statStreakBar').style.width=sBar+'%'}
+function drawPieChart(){const c=document.getElementById('pieChart');if(!c)return;const ctx=c.getContext('2d');c.width=160;c.height=160;const cx=80,cy=80,r=60;const moodCounts={};moodData.forEach(m=>{moodCounts[m.mood]=(moodCounts[m.mood]||0)+1});const total=Object.values(moodCounts).reduce((a,b)=>a+b,0);if(total===0){ctx.fillStyle='rgba(212,175,55,0.1)';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();return}const colors={'amazing':'#34D399','happy':'#2DD4BF','neutral':'#F59E0B','sad':'#818CF8','anxious':'#F43F5E','tired':'#8B5CF6'};const entries=Object.entries(moodCounts);let startAngle=-Math.PI/2;entries.forEach(([mood,count])=>{const slice=(count/total)*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,startAngle,startAngle+slice);ctx.closePath();ctx.fillStyle=colors[mood]||'var(--gold)';ctx.fill();startAngle+=slice});ctx.beginPath();ctx.arc(cx,cy,25,0,Math.PI*2);ctx.fillStyle='var(--dark)';ctx.fill();const leg=document.getElementById('pieLegend');leg.innerHTML='';entries.forEach(([mood,count])=>{const pct=Math.round((count/total)*100);const span=document.createElement('span');span.innerHTML='<span class="l-dot" style="background:'+(colors[mood]||'var(--gold)')+'"></span> '+(MOOD_LABELS[mood]||mood)+' '+pct+'%';leg.appendChild(span)})}
+let wisdomInitialized=false;function initWisdomLibrary(){if(wisdomInitialized)return;wisdomInitialized=true;const grid=document.getElementById('wisdomGrid');WISDOM_SAGES.forEach((sage,i)=>{const card=document.createElement('div');card.className='wisdom-card';card.innerHTML='<div class="w-icon">'+sage.icon+'</div><div class="w-name">'+sage.name+'</div><div class="w-era">'+sage.era+'</div><div class="w-desc">'+sage.desc+'</div><div class="w-quote">"'+sage.quote+'"</div>';card.style.animationDelay=(i*0.08)+'s';grid.appendChild(card)})}
+function initArabMap(){const container=document.getElementById('arabMap');const countries=[{name:'المغرب',left:'5%',top:'45%'},{name:'الجزائر',left:'12%',top:'40%'},{name:'تونس',left:'18%',top:'42%'},{name:'ليبيا',left:'22%',top:'38%'},{name:'مصر',left:'30%',top:'43%'},{name:'السودان',left:'33%',top:'55%'},{name:'فلسطين',left:'33%',top:'37%'},{name:'الأردن',left:'35%',top:'39%'},{name:'لبنان',left:'34%',top:'35%'},{name:'سوريا',left:'36%',top:'34%'},{name:'العراق',left:'40%',top:'36%'},{name:'السعودية',left:'42%',top:'45%'},{name:'الكويت',left:'46%',top:'42%'},{name:'قطر',left:'49%',top:'46%'},{name:'الإمارات',left:'51%',top:'47%'},{name:'عمان',left:'55%',top:'50%'},{name:'البحرين',left:'48%',top:'44%'},{name:'اليمن',left:'48%',top:'55%'},{name:'الصومال',left:'50%',top:'62%'},{name:'موريتانيا',left:'2%',top:'55%'},{name:'جيبوتي',left:'45%',top:'60%'},{name:'جزر القمر',left:'65%',top:'70%'}];countries.forEach((c,i)=>{const dot=document.createElement('div');dot.className='map-dot';dot.style.left=c.left;dot.style.top=c.top;dot.style.animationDelay=(i*0.2)+'s';dot.title=c.name;container.appendChild(dot);if(i>0){const line=document.createElement('div');line.className='map-line';line.style.left=c.left;line.style.top=c.top;line.style.width='30px';line.style.transform='rotate('+(Math.random()*360)+'deg)';line.style.opacity='0.3';container.appendChild(line)}})}
+function launchShootingStar(){const star=document.getElementById('shootingStar');const x=60+Math.random()*40;const y=Math.random()*30;star.style.left=x+'%';star.style.top=y+'%';star.style.animation='none';void star.offsetWidth;star.style.animation='shootStar 3s ease-out';star.style.opacity='1';setTimeout(()=>{star.style.opacity='0'},3000)}setInterval(launchShootingStar,8000+Math.random()*6000)
+function initLeaves(){const container=document.getElementById('leavesContainer');const leafChars=['🍂','🍁','🍃','🌾'];for(let i=0;i<15;i++){const leaf=document.createElement('div');leaf.className='leaf';leaf.textContent=leafChars[Math.floor(Math.random()*leafChars.length)];leaf.style.left=Math.random()*100+'%';leaf.style.animationDelay=(Math.random()*12)+'s';leaf.style.animationDuration=(10+Math.random()*8)+'s';leaf.style.fontSize=(10+Math.random()*14)+'px';container.appendChild(leaf)}}
+function updateMoon(){const moon=document.getElementById('moonDisplay');const d=new Date();const phase=(d.getDate()%28);const emojis=['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];const idx=Math.floor((phase/28)*emojis.length);moon.textContent=emojis[idx%emojis.length]}
+let quoteIndex=0,quoteInterval;function initQuotes(){const container=document.getElementById('quoteContainer');PHILOSOPHICAL_QUOTES.forEach((q,i)=>{const div=document.createElement('div');div.className='quote-text'+(i===0?' active':'');div.innerHTML='<span class="quote-mark">"</span> '+q.text+' <span class="quote-mark">"</span><span class="quote-author">— '+q.author+'</span>';container.appendChild(div)});quoteInterval=setInterval(rotateQuote,4500)}
+function rotateQuote(){const q=document.querySelectorAll('.quote-text');if(!q.length)return;q[quoteIndex].classList.remove('active');quoteIndex=(quoteIndex+1)%q.length;q[quoteIndex].classList.add('active')}
+function enterApp(){clearInterval(quoteInterval);document.getElementById('splashScreen').classList.add('hidden');document.getElementById('appContainer').classList.add('visible');document.body.style.overflow='auto'}
+function initParticles(){const c=document.getElementById('particles');for(let i=0;i<30;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*8+'s';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.width=(2+Math.random()*3)+'px';p.style.height=p.style.width;c.appendChild(p)}}
+// ========== Voice Recognition (Web Speech API) ==========
+let recognition=null;let isListening=false;
+function initSpeechRecognition(){
+if(!('webkitSpeechRecognition'in window)&&!('SpeechRecognition'in window)){
+document.getElementById('micBtn').style.display='none';return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+recognition=new SR();recognition.lang='ar-SA';recognition.continuous=false;recognition.interimResults=true;
+recognition.onstart=()=>{isListening=true;document.getElementById('micBtn').classList.add('listening');document.getElementById('micBtn').textContent='🔴';document.getElementById('voiceStatus').textContent='🎤 استمع... تحدث الآن';document.getElementById('voiceStatus').classList.add('active')};
+recognition.onresult=(e)=>{const t=Array.from(e.results).map(r=>r[0].transcript).join('');document.getElementById('userInput').value=t;document.getElementById('userInput').dispatchEvent(new Event('input'));if(e.results[0].isFinal){recognition.stop();handleVoiceInput(t)}};
+recognition.onerror=(e)=>{console.log('Voice error:',e.error);stopListening();if(e.error==='no-speech')document.getElementById('voiceStatus').textContent='🎤 لم أسمع صوتاً، حاول مرة أخرى';else document.getElementById('voiceStatus').textContent='⚠️ خطأ: '+e.error};
+recognition.onend=()=>{if(isListening)stopListening()}}
+function toggleListening(){
+if(isListening){recognition.stop();stopListening();return}
+try{recognition.start()}catch(e){document.getElementById('voiceStatus').textContent='⚠️ المايك غير متاح، تأكد من الإذن';document.getElementById('voiceStatus').classList.add('active')}}
+function stopListening(){isListening=false;document.getElementById('micBtn').classList.remove('listening');document.getElementById('micBtn').textContent='🎤';document.getElementById('voiceStatus').classList.remove('active')}
+function handleVoiceInput(t){
+if(t.trim().length<2)return
+if(window.rafeeqApp){clearTimeout(window.voiceSendTimeout);window.voiceSendTimeout=setTimeout(()=>{if(window.rafeeqApp){window.rafeeqApp.userInput.value=t;window.rafeeqApp.handleSend()}},500)}}
+
+// ========== Text-to-Speech (Speech Synthesis) ==========
+function speakText(text){
+if(!('speechSynthesis'in window))return
+const cleanText=text.replace(/\*\*(.*?)\*\*/g,'$1').replace(/<br>/g,' ').replace(/[🌟💛🌿📝🕊️💫🌟📜🌌💡🌅🦋📖💗💭🌹🕊️💎🤝🫂💪🕯️🕌🌙☀️🍃⚡🌊🧠💎🌺🦋💎🌄🎯🎵📖☀️⚡🌿🎉🌸🌺]/g,'').trim().substring(0,200)
+if(!cleanText)return
+window.speechSynthesis.cancel()
+const utterance=new SpeechSynthesisUtterance(cleanText)
+utterance.lang='ar-SA';utterance.rate=0.85;utterance.pitch=0.95;utterance.volume=1
+const voices=window.speechSynthesis.getVoices()
+const arabicVoice=voices.find(v=>v.lang.startsWith('ar'))
+if(arabicVoice)utterance.voice=arabicVoice
+window.speechSynthesis.speak(utterance)}
+
+// ========== Built-in AI (window.ai / Gemini Nano) ==========
+let aiModel=null;let aiAvailable=false;
+async function initBuiltInAI(){
+// Try Chrome's built-in AI (Gemini Nano via window.ai)
+if(window.ai&&window.ai.languageModel){
+try{aiModel=await window.ai.languageModel.create({systemPrompt:'أنت مرشد نفسي وفلسفي عربي اسمك "رفيق الروح". تتحدث بالعربية الفصحى. تقدم دعماً نفسياً وحكمة فلسفية. أنت لطيف وحكيم ومتعاطف.'});aiAvailable=true;console.log('✅ Gemini Nano AI loaded!');document.getElementById('aiStatusBadge').textContent='🧠 AI'}catch(e){console.log('AI init:',e)}}
+// Also check for window.model (older API)
+if(!aiAvailable&&window.model){
+try{aiModel=window.model;aiAvailable=true;console.log('✅ Built-in model loaded!')}catch(e){}}
+// Check for Transformers.js-like API or prompt API
+if(!aiAvailable&&window.prompt&&window.prompt.createModel){
+try{aiModel=true;aiAvailable=true;console.log('✅ Prompt API available!')}catch(e){}}
+// Fallback: check if we can detect Chrome's built-in
+if(!aiAvailable&&navigator.userAgent.includes('Chrome/')){console.log('ℹ️ Chrome detected - Gemini Nano may be available via chrome://flags/#optimization-guide-on-device-model')}}
+initBuiltInAI()
+
+// Enhance RafeeqAI with voice and AI features
+const origHandleSend=RafeeqAI.prototype.handleSend
+RafeeqAI.prototype.handleSend=function(){
+const t=this.userInput.value.trim()
+if(!t||this.isProcessing)return
+this.isProcessing=true;this.sendBtn.disabled=true;this.addUserMessage(t);this.userInput.value='';this.autoResize()
+const tm=this.addTypingIndicator()
+// If AI is available, use it for richer responses
+if(aiAvailable&&aiModel&&typeof aiModel.prompt==='function'){
+const self=this
+aiModel.prompt(t).then(aiResponse=>{
+self.removeTypingIndicator(tm)
+const finalResponse=aiResponse+'\n\n🕊️ _رد ذكي من رفيق الروح (AI مدمج)_'
+self.addBotMessage(finalResponse)
+speakText(finalResponse)
+self.isProcessing=false;self.sendBtn.disabled=false
+}).catch(()=>{
+// Fallback to engine
+self.removeTypingIndicator(tm)
+const botResponse=engine.generateResponse(t)
+if(botResponse.includes('📞')||botResponse.includes('⚠️'))self.addBotMessage(botResponse)
+else{self.addBotMessage(botResponse);speakText(botResponse)}
+self.isProcessing=false;self.sendBtn.disabled=false
+})}else{
+const self=this;const d=1200+Math.random()*1800
+setTimeout(()=>{
+self.removeTypingIndicator(tm);const botResponse=engine.generateResponse(t)
+if(botResponse.includes('📞')||botResponse.includes('⚠️'))self.addBotMessage(botResponse)
+else{self.addBotMessage(botResponse);speakText(botResponse)}
+self.isProcessing=false;self.sendBtn.disabled=false},d)}}
+
+// Enhance addBotMessage to add speak button
+const origAddBotMessage=RafeeqAI.prototype.addBotMessage
+RafeeqAI.prototype.addBotMessage=function(t){
+const d=document.createElement('div');d.className='message bot'
+const isCrisis=t.includes('📞')||t.includes('⚠️')
+d.innerHTML='<div class="avatar">🕊️</div><div><div class="bubble">'+this.formatResponse(t)+(!isCrisis?'<span class="ai-badge">🧠 رفيق الذكاء</span><button class="btn-speak" onclick="speakText(\''+t.replace(/\*\*(.*?)\*\*/g,'$1').replace(/<br>/g,' ').replace(/['"]/g,'')+'\')">🔊 استمع</button>':'')+'<div class="time">'+this.getTime()+'</div></div></div>'
+this.chatArea.appendChild(d);this.scrollToBottom()}
+
+// Add AI status badge to header
+document.addEventListener('DOMContentLoaded',()=>{
+initParticles();initLeaves();initQuotes();initArabMap();updateMoon();updateMoodUI();updateStatsUI();window.enterApp=enterApp
+initSpeechRecognition()
+// Add mic button listener
+const micBtn=document.getElementById('micBtn')
+if(micBtn)micBtn.addEventListener('click',toggleListening)
+// Add AI status badge to app-status
+const statusDiv=document.querySelector('.app-status')
+if(statusDiv){const badge=document.createElement('span');badge.id='aiStatusBadge';badge.className='ai-badge';badge.textContent=aiAvailable?'🧠 AI':'⚡ كلاسيكي';statusDiv.appendChild(badge)}
+// Check for speech voices
+if('speechSynthesis'in window){window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices()}}
+document.getElementById('enterBtn').addEventListener('click',()=>{setTimeout(()=>{if(!window.rafeeqApp)window.rafeeqApp=new RafeeqAI()},300)})
+setTimeout(()=>{drawMoodChart();drawPieChart()},500);setInterval(updateMoon,3600000)});
+</script>
+</body>
+</html>
+
